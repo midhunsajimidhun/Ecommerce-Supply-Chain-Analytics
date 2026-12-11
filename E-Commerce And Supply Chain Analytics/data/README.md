@@ -2,7 +2,7 @@
 
 Download `DataCoSupplyChainDataset.csv` from the [DataCo SMART Supply Chain dataset, Version 5](https://data.mendeley.com/datasets/8gx2fvg2k6/5) on Mendeley Data.
 
-Place the downloaded CSV **in the repository root, next to `ecommerce_supply_chain_analytics.ipynb`**, not in this documentation folder. The notebook expects the original filename and Latin-1 encoding. The raw CSV is excluded from Git tracking for privacy and file size considerations.
+Place the downloaded CSV **in the repository root, next to `E_Commerce_Supply_Chain_Business_Analytics.ipynb`**, not in this documentation folder. The notebook expects the original filename and Latin-1 encoding. The raw CSV is excluded from Git tracking for privacy and file size considerations.
 
 Expected raw dimensions: 180,519 rows and 53 columns.
 
