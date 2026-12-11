@@ -1,0 +1,1269 @@
+% =====================================================================
+% SOFTWARE REQUIREMENTS SPECIFICATION
+% E-Commerce & Supply Chain Business Analytics
+% Author: Midhun Saji
+% Version: 1.0
+% Compiler: pdfLaTeX
+% =====================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% =====================================================================
+% 1. REQUIRED PACKAGES
+% =====================================================================
+
+\usepackage[
+    a4paper,
+    left=22mm,
+    right=22mm,
+    top=24mm,
+    bottom=23mm,
+    headsep=8mm,
+    footskip=12mm
+]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% Use professional sans-serif typography
+\renewcommand{\familydefault}{\sfdefault}
+
+% =====================================================================
+% 2. DOCUMENT INFORMATION
+% =====================================================================
+
+\newcommand{\ProjectTitle}{
+    E-Commerce \& Supply Chain Business Analytics
+}
+
+\newcommand{\ProjectSubtitle}{
+    Sales Performance, Customer Segmentation,
+    Profitability \& Order Fulfilment Analysis Using Python
+}
+
+\newcommand{\AuthorName}{Midhun Saji}
+\newcommand{\DocVersion}{1.0}
+\newcommand{\DocDate}{11 December 2026}
+\newcommand{\DocStatus}{Requirements baseline}
+
+% =====================================================================
+% 3. PROFESSIONAL COLOUR PALETTE
+% =====================================================================
+
+\definecolor{navy}{HTML}{102A43}
+\definecolor{blue}{HTML}{163E5C}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{mint}{HTML}{5EEAD4}
+\definecolor{pale}{HTML}{F1F6F7}
+\definecolor{ink}{HTML}{243B53}
+\definecolor{muted}{HTML}{526578}
+
+% =====================================================================
+% 4. PDF METADATA AND HYPERLINK SETTINGS
+% =====================================================================
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=teal,
+    urlcolor=teal,
+    pdftitle={
+        E-Commerce and Supply Chain Business Analytics -- SRS
+    },
+    pdfauthor={Midhun Saji},
+    pdfsubject={
+        Software Requirements Specification for a Python
+        Data Analytics Project
+    },
+    pdfkeywords={
+        Python, Data Analytics, Supply Chain, SRS
+    },
+    bookmarksopen=true
+}
+
+% =====================================================================
+% 5. DOCUMENT FORMATTING
+% =====================================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
+\raggedbottom
+\color{ink}
+
+% Main section formatting
+\titleformat{\section}
+    {\LARGE\bfseries\color{navy}}
+    {\thesection}
+    {0.65em}
+    {}
+    [\vspace{2pt}{\color{teal}\titlerule[0.8pt]}]
+
+% Subsection formatting
+\titleformat{\subsection}
+    {\large\bfseries\color{navy}}
+    {\thesubsection}
+    {0.6em}
+    {}
+
+% Section spacing
+\titlespacing*{\section}{0pt}{4pt}{11pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+
+% Bullet list formatting
+\setlist[itemize]{
+    leftmargin=1.5em,
+    itemsep=2pt,
+    topsep=3pt,
+    parsep=0pt
+}
+
+% Table of contents depth
+\setcounter{tocdepth}{1}
+
+% =====================================================================
+% 6. HEADER AND FOOTER
+% =====================================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+
+% Remove all page headers
+\fancyhead[L]{}
+\fancyhead[C]{}
+\fancyhead[R]{}
+
+% Project title in the footer
+\fancyfoot[L]{
+    \footnotesize
+    \color{muted}
+    \ProjectTitle
+}
+
+% Page numbering
+\fancyfoot[R]{
+    \footnotesize
+    \color{muted}
+    \thepage\ / \pageref*{LastPage}
+}
+
+% Remove header and footer horizontal lines
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% =====================================================================
+% 7. REUSABLE DOCUMENT COMPONENTS
+% =====================================================================
+
+% Flexible table column
+\newcolumntype{Y}{
+    >{\raggedright\arraybackslash}X
+}
+
+% Fixed-width table column
+\newcolumntype{L}[1]{
+    >{\raggedright\arraybackslash}p{#1}
+}
+
+% Professional table environment
+\newenvironment{srstable}[1]{%
+    \par
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.28}
+    \rowcolors{2}{pale}{white}
+    \tabularx{\textwidth}{#1}%
+}{
+    \endtabularx
+    \par
+    \vspace{2pt}
+}
+
+% Requirement identifier
+\newcommand{\reqid}[1]{
+    \textbf{\color{teal}#1}
+}
+
+% Section category label
+\newcommand{\eyebrow}[1]{
+    {\footnotesize\bfseries\color{teal}#1}\par
+}
+
+% Supporting note
+\newcommand{\note}[1]{
+    {\small\color{muted}#1\par}
+}
+
+% Continued section heading
+\newcommand{\sectioncontinuation}[2]{
+    \section*{#1\enspace #2}
+    \note{Continued from the preceding page.}
+}
+
+% Architecture diagram component
+\newcommand{\stage}[2]{
+    \noindent
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{
+            \columncolor{navy}
+            \color{white}
+            \bfseries
+            \raggedright
+            \arraybackslash
+        }p{0.25\textwidth}
+        >{
+            \columncolor{pale}
+            \raggedright
+            \arraybackslash
+        }X
+        @{}
+    }
+        \rule{0pt}{16pt}
+        \hspace{6pt}#1 & #2\\[5pt]
+    \end{tabularx}
+    \par
+}
+
+% Architecture diagram arrow
+\newcommand{\stagearrow}{
+    \vspace{-2pt}
+    \centerline{\color{teal}$\downarrow$}
+    \vspace{-2pt}
+}
+
+% =====================================================================
+% BEGIN DOCUMENT
+% =====================================================================
+
+\begin{document}
+
+% =====================================================================
+% COVER PAGE
+% =====================================================================
+
+\thispagestyle{empty}
+
+\begingroup
+\raggedright
+
+\vspace*{12mm}
+
+\eyebrow{PROJECT DOCUMENTATION / DATA ANALYTICS}
+
+\vspace{9mm}
+
+{\color{teal}\rule{\textwidth}{2pt}}\par
+
+\vspace{8mm}
+
+% Document title
+{
+    \fontsize{18}{22}
+    \selectfont
+    \bfseries
+    \color{teal}
+    Software Requirements Specification
+    \par
+}
+
+\vspace{8mm}
+
+% Main project title
+{
+    \fontsize{35}{40}
+    \selectfont
+    \bfseries
+    \color{navy}
+
+    E-Commerce \&\par
+    Supply Chain\par
+    Business Analytics\par
+}
+
+\vspace{7mm}
+
+% Project subtitle
+{
+    \Large
+    \color{ink}
+
+    Sales Performance, Customer Segmentation,\par
+    Profitability \& Order Fulfilment Analysis Using Python
+    \par
+}
+
+\vspace{18mm}
+
+% Document information
+\begin{srstable}{L{0.28\textwidth}Y}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{Document information}}
+    &
+    \textcolor{white}{\textbf{Details}}
+    \\
+
+    Prepared by & \AuthorName \\
+
+    Version & \DocVersion \\
+
+    Date & \DocDate \\
+
+    Status & \DocStatus \\
+
+    Platform & Python / Jupyter Notebook \\
+
+    Dataset & DataCo SMART Supply Chain Dataset \\
+
+\end{srstable}
+
+\vfill
+
+\endgroup
+
+\clearpage
+
+% =====================================================================
+% DOCUMENT OVERVIEW AND TABLE OF CONTENTS
+% =====================================================================
+
+\eyebrow{DOCUMENT GUIDE}
+
+\section*{Document overview}
+
+\pdfbookmark[1]{Document overview}{doc-overview}
+
+This specification establishes the requirements for a
+reproducible data analytics workflow, from CSV ingestion
+through business analysis and documented findings.
+It is intended for academic evaluation and technical
+review of the project repository.
+
+\vspace{7mm}
+
+\renewcommand{\contentsname}{Table of contents}
+
+\tableofcontents
+
+\vspace{6mm}
+
+\subsection*{Reading the specification}
+
+Sections 1--3 establish context, scope and data definitions.
+Sections 4--5 define mandatory system capabilities and
+quality requirements. Section 6 links requirements to
+expected verification evidence and release deliverables.
+
+\note{
+    The numerical baseline is specific to the supplied
+    dataset. Requirements and expected test results are
+    not a certification that the final release has
+    passed all tests.
+}
+
+\clearpage
+
+% =====================================================================
+% SECTION 1: INTRODUCTION
+% =====================================================================
+
+\eyebrow{01 / PROJECT CONTEXT}
+
+\section{Introduction}
+\label{sec:1}
+
+% ---------------------------------------------------------------------
+\subsection{Purpose}
+% ---------------------------------------------------------------------
+
+This Software Requirements Specification (SRS) defines
+the expected functionality, data handling, quality
+constraints and acceptance criteria for the
+E-Commerce \& Supply Chain Business Analytics project.
+
+It guides implementation, review and evaluation of the
+notebook and its analytical outputs.
+
+% ---------------------------------------------------------------------
+\subsection{Problem statement}
+% ---------------------------------------------------------------------
+
+E-commerce transactions contain valuable information on
+sales, customers, product profitability and shipping.
+
+Raw records require cleaning, validation and structured
+analysis before they can support reliable business
+decisions.
+
+% ---------------------------------------------------------------------
+\subsection{Scope}
+% ---------------------------------------------------------------------
+
+The project shall process historical CSV data, prepare
+a validated order-item dataset, perform descriptive and
+exploratory analysis, and communicate findings through
+tables, static charts, interactive Plotly figures and
+documented recommendations.
+
+% ---------------------------------------------------------------------
+\subsection{Objectives}
+% ---------------------------------------------------------------------
+
+\begin{itemize}
+
+    \item Evaluate sales trends and performance by
+    product category and market.
+
+    \item Compare existing customer segments and
+    purchasing behaviour.
+
+    \item Assess recorded profit, profit margins and
+    discount relationships.
+
+    \item Evaluate shipping performance against
+    scheduled shipping durations.
+
+    \item Present reproducible findings and practical
+    business recommendations.
+
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Intended audience}
+% ---------------------------------------------------------------------
+
+The primary user is a student or analyst operating the
+notebook. Academic evaluators review methodology,
+outputs and reproducibility; business stakeholders
+interpret the documented findings.
+
+% ---------------------------------------------------------------------
+\subsection{Document conventions}
+% ---------------------------------------------------------------------
+
+Requirements use the word ``shall'' for mandatory
+capabilities. FR identifies functional requirements,
+NFR identifies non-functional requirements, and AT
+identifies acceptance tests.
+
+Baseline values apply to the specified dataset version;
+changes to the source data require revalidation.
+
+\clearpage
+
+% =====================================================================
+% SECTION 2: OVERALL DESCRIPTION
+% =====================================================================
+
+\eyebrow{02 / SYSTEM CONTEXT}
+
+\section{Overall description}
+\label{sec:2}
+
+% ---------------------------------------------------------------------
+\subsection{Product perspective}
+% ---------------------------------------------------------------------
+
+The solution is a standalone batch analytics workflow
+implemented in a Jupyter notebook. It reads a local CSV,
+uses an in-memory Pandas DataFrame and displays outputs
+within notebook cells.
+
+It does not modify the source CSV or require a database
+or web server.
+
+% ---------------------------------------------------------------------
+\subsection{Logical architecture}
+% ---------------------------------------------------------------------
+
+\stage{INPUT}{
+    DataCoSupplyChainDataset.csv
+}
+
+\stagearrow
+
+\stage{PREPARATION}{
+    Load $\rightarrow$ inspect $\rightarrow$ clean
+    $\rightarrow$ validate $\rightarrow$ engineer features
+}
+
+\stagearrow
+
+\stage{ANALYSIS}{
+    Univariate, bivariate, multivariate and
+    business performance analysis
+}
+
+\stagearrow
+
+\stage{PRESENTATION}{
+    Tables, Matplotlib/Seaborn charts and Plotly figures
+}
+
+\stagearrow
+
+\stage{DOCUMENTATION}{
+    KPI summary, insights, recommendations and conclusion
+}
+
+% ---------------------------------------------------------------------
+\subsection{Operating environment and interfaces}
+% ---------------------------------------------------------------------
+
+\begin{srstable}{L{0.29\textwidth}Y}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{Interface / component}}
+    &
+    \textcolor{white}{\textbf{Requirement}}
+    \\
+
+    Runtime
+    &
+    Python 3 with Jupyter Notebook or JupyterLab;
+    local filesystem access.
+    \\
+
+    Libraries
+    &
+    Pandas, NumPy, Matplotlib, Seaborn and Plotly;
+    compatible versions installed.
+    \\
+
+    Input interface
+    &
+    CSV file path; Latin-1 encoding as used in the
+    supplied notebook.
+    \\
+
+    User interface
+    &
+    Sequential executable code cells, Markdown/HTML
+    headings and inline outputs.
+    \\
+
+    Output interface
+    &
+    Notebook tables, figures and documented business
+    insights; interactive charts in a compatible browser.
+    \\
+
+\end{srstable}
+
+% ---------------------------------------------------------------------
+\subsection{Scope boundaries}
+% ---------------------------------------------------------------------
+
+No authentication, live data ingestion, transaction
+processing, automated forecasting, clustering, database
+administration or deployed dashboard is required.
+
+Customer segmentation refers to analysis of the
+existing segment labels.
+
+\clearpage
+
+% =====================================================================
+% SECTION 3: DATA REQUIREMENTS
+% =====================================================================
+
+\eyebrow{03 / DATA SPECIFICATION}
+
+\section{Data requirements}
+\label{sec:3}
+
+% ---------------------------------------------------------------------
+\subsection{Input dataset}
+% ---------------------------------------------------------------------
+
+\begin{srstable}{L{0.29\textwidth}Y}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{Property}}
+    &
+    \textcolor{white}{\textbf{Baseline}}
+    \\
+
+    Source
+    &
+    DataCo SMART Supply Chain Dataset
+    (Mendeley Data, version 5)
+    \\
+
+    File
+    &
+    DataCoSupplyChainDataset.csv;
+    180,519 rows $\times$ 53 columns
+    \\
+
+    Observation period
+    &
+    1 January 2015 to 31 January 2018
+    \\
+
+    Grain
+    &
+    One record per order item;
+    65,752 orders; 20,652 customers
+    \\
+
+    Prepared baseline
+    &
+    180,519 rows $\times$ 45 columns;
+    50 product categories;
+    no missing values or exact duplicate rows expected
+    \\
+
+\end{srstable}
+
+% ---------------------------------------------------------------------
+\subsection{Essential data fields}
+% ---------------------------------------------------------------------
+
+\begin{srstable}{L{0.29\textwidth}Y}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{Field group}}
+    &
+    \textcolor{white}{\textbf{Representative fields / purpose}}
+    \\
+
+    Identifiers
+    &
+    Order Item Id, Order Id, Customer Id:
+    unique counts and grouping.
+    \\
+
+    Financial
+    &
+    Sales, Order Item Discount, Order Item Total,
+    Order Profit Per Order, Order Item Profit Ratio:
+    performance metrics.
+    \\
+
+    Product / customer / market
+    &
+    Category Name, Order Item Quantity,
+    Order Item Product Price, Customer Segment,
+    Market: comparisons.
+    \\
+
+    Dates / shipping
+    &
+    order date (DateOrders), Shipping Mode,
+    Days for shipping (real),
+    Days for shipment (scheduled),
+    Order Status, Delivery Status:
+    time and fulfilment analysis.
+    \\
+
+    Derived fields
+    &
+    order\_year, order\_month, order\_month\_name,
+    order\_quarter, order\_year\_month,
+    shipping\_delay\_days, shipping\_performance.
+    \\
+
+\end{srstable}
+
+% ---------------------------------------------------------------------
+\subsection{Metric definitions}
+% ---------------------------------------------------------------------
+
+\begin{srstable}{L{0.29\textwidth}Y}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{Metric}}
+    &
+    \textcolor{white}{\textbf{Definition}}
+    \\
+
+    Gross / net sales
+    &
+    Sum of Sales / sum of Order Item Total
+    (after discounts).
+    \\
+
+    Recorded profit / margin
+    &
+    Sum of Order Profit Per Order;
+    margin = 100 $\times$ total profit / net sales.
+    \\
+
+    Average order sales
+    &
+    Gross sales divided by distinct Order Id count.
+    \\
+
+    Shipping delay
+    &
+    Actual shipping days $-$ scheduled shipping days;
+    positive = Late, zero = On Schedule,
+    negative = Early; missing = Unknown.
+    \\
+
+    Late-order rate
+    &
+    100 $\times$ late distinct orders /
+    eligible distinct orders in the group.
+    \\
+
+\end{srstable}
+
+\note{
+    Financial metrics cover all recorded statuses unless
+    stated otherwise. Recorded sales and profit are not
+    necessarily realised results. Mean item profit ratios
+    are distinct from aggregate profit margin.
+}
+
+\clearpage
+
+% =====================================================================
+% SECTION 4: FUNCTIONAL REQUIREMENTS
+% =====================================================================
+
+\eyebrow{04 / FUNCTIONAL REQUIREMENTS}
+
+\section{Functional requirements}
+\label{sec:4}
+
+\note{
+    Each requirement uses ``shall'' to express an
+    expected capability. All requirements below form
+    the core academic scope; FR identifiers are used
+    for verification.
+}
+
+% ---------------------------------------------------------------------
+\subsection{Ingestion and preprocessing}
+% ---------------------------------------------------------------------
+
+\begin{srstable}{L{0.10\textwidth}YL{0.32\textwidth}}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{ID}}
+    &
+    \textcolor{white}{\textbf{Requirement}}
+    &
+    \textcolor{white}{\textbf{Acceptance evidence}}
+    \\
+
+    \reqid{FR-01}
+    &
+    The notebook shall load the supplied CSV and
+    display its dimensions, schema and initial
+    data-quality summary.
+    &
+    180,519 rows and 53 columns;
+    required fields available.
+    \\
+
+    \reqid{FR-02}
+    &
+    The notebook shall standardise column names and
+    categorical whitespace, identify missing values
+    and handle remaining categorical nulls appropriately.
+    &
+    Missing-value reports and cleaned data checks.
+    \\
+
+    \reqid{FR-03}
+    &
+    The notebook shall exclude unnecessary and potentially
+    identifying fields, remove verified redundant columns
+    and constant columns.
+    &
+    Column removal log;
+    only verified redundant pairs removed.
+    \\
+
+    \reqid{FR-04}
+    &
+    The notebook shall detect and remove exact duplicate
+    rows without discarding legitimate repeated
+    order/customer IDs.
+    &
+    Unique item IDs retained;
+    180,519 rows and 65,752 distinct orders.
+    \\
+
+    \reqid{FR-05}
+    &
+    The notebook shall convert date fields and appropriate
+    numeric types, then derive time and shipping features.
+    &
+    Valid date types and seven engineered fields.
+    \\
+
+    \reqid{FR-06}
+    &
+    The notebook shall identify numerical outliers using
+    the IQR method and document the decision to retain
+    meaningful extremes.
+    &
+    IQR limits, counts and rationale;
+    no arbitrary outlier deletion.
+    \\
+
+    \reqid{FR-07}
+    &
+    The notebook shall validate the prepared data,
+    order/customer attribute consistency and financial
+    relationships before relying on aggregations.
+    &
+    Zero nulls/duplicates;
+    financial match rates and discrepancies documented.
+    \\
+
+\end{srstable}
+
+% ---------------------------------------------------------------------
+\subsection{Exploratory analysis: foundations}
+% ---------------------------------------------------------------------
+
+\begin{srstable}{L{0.10\textwidth}YL{0.32\textwidth}}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{ID}}
+    &
+    \textcolor{white}{\textbf{Requirement}}
+    &
+    \textcolor{white}{\textbf{Acceptance evidence}}
+    \\
+
+    \reqid{FR-08}
+    &
+    The notebook shall produce descriptive statistics,
+    quantity frequencies, order status and customer
+    segment distributions at the correct analytical grain.
+    &
+    Summary tables and univariate figures.
+    \\
+
+    \reqid{FR-09}
+    &
+    The notebook shall compare gross sales by category
+    and month and calculate distinct order counts and
+    purchasing patterns.
+    &
+    Category rankings and monthly trend with
+    order-level denominators.
+    \\
+
+\end{srstable}
+
+\clearpage
+
+% =====================================================================
+% SECTION 4: FUNCTIONAL REQUIREMENTS (CONTINUED)
+% =====================================================================
+
+\eyebrow{04 / ANALYSIS AND REPORTING}
+
+\sectioncontinuation{4}{Functional requirements}
+\label{sec:functional-continued}
+
+% ---------------------------------------------------------------------
+\subsection{Business and multivariate analysis}
+% ---------------------------------------------------------------------
+
+\begin{srstable}{L{0.10\textwidth}YL{0.32\textwidth}}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{ID}}
+    &
+    \textcolor{white}{\textbf{Requirement}}
+    &
+    \textcolor{white}{\textbf{Acceptance evidence}}
+    \\
+
+    \reqid{FR-10}
+    &
+    The notebook shall compare discount amounts/rates
+    with recorded item profit ratios using correlations
+    and visual analysis.
+    &
+    Pearson/Spearman results,
+    discount group table and scatter plot.
+    \\
+
+    \reqid{FR-11}
+    &
+    The notebook shall compare sales by market and
+    category, and examine numerical relationships
+    and combined sales, profit-ratio and shipping measures.
+    &
+    Market/category pivot, correlation heatmap
+    and combined order-level table.
+    \\
+
+    \reqid{FR-12}
+    &
+    The notebook shall compare existing customer
+    segments by sales, unique customers, orders
+    and spending metrics.
+    &
+    Segment performance table and interactive chart.
+    \\
+
+    \reqid{FR-13}
+    &
+    The notebook shall rank product categories by
+    recorded profit and calculate net sales,
+    profit margins and profit contribution.
+    &
+    Category profitability table and
+    top-ten profit chart.
+    \\
+
+    \reqid{FR-14}
+    &
+    The notebook shall compare actual and scheduled
+    shipping durations by mode, and separately
+    report non-cancelled order performance.
+    &
+    Unique-order shipping counts, rates and percentage
+    chart; cancellations excluded in the dedicated analysis.
+    \\
+
+\end{srstable}
+
+% ---------------------------------------------------------------------
+\subsection{Visualisation and documentation}
+% ---------------------------------------------------------------------
+
+\begin{srstable}{L{0.10\textwidth}YL{0.32\textwidth}}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{ID}}
+    &
+    \textcolor{white}{\textbf{Requirement}}
+    &
+    \textcolor{white}{\textbf{Acceptance evidence}}
+    \\
+
+    \reqid{FR-15}
+    &
+    The notebook shall present at least ten appropriate
+    visualisations, including interactive Plotly output,
+    and support univariate, bivariate and multivariate EDA.
+    &
+    Minimum 10 figures and at least one functioning
+    interactive chart; chart labels and legends.
+    \\
+
+    \reqid{FR-16}
+    &
+    The notebook shall provide commented code,
+    clear objectives, an executive summary,
+    consolidated KPIs, at least five evidence-based
+    insights, recommendations, limitations and a conclusion.
+    &
+    Task 4 summary and documented findings
+    traceable to tables/figures.
+    \\
+
+\end{srstable}
+
+% ---------------------------------------------------------------------
+\subsection{Primary use case: run and review the analysis}
+% ---------------------------------------------------------------------
+
+Precondition: the CSV and dependencies are available.
+The analyst opens the notebook, runs cells in sequence,
+reviews validation results, inspects figures and reads
+the consolidated findings.
+
+If a required input is absent or a critical validation
+fails, the analyst shall resolve the issue before
+interpreting downstream results.
+
+Postcondition: the notebook contains reproducible,
+interpretable outputs.
+
+\clearpage
+
+% =====================================================================
+% SECTION 5: NON-FUNCTIONAL REQUIREMENTS
+% =====================================================================
+
+\eyebrow{05 / QUALITY ATTRIBUTES}
+
+\section{Non-functional requirements}
+\label{sec:5}
+
+\begin{srstable}{L{0.12\textwidth}L{0.20\textwidth}Y}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{ID}}
+    &
+    \textcolor{white}{\textbf{Quality attribute}}
+    &
+    \textcolor{white}{\textbf{Requirement / verification}}
+    \\
+
+    \reqid{NFR-01}
+    &
+    Accuracy
+    &
+    Financial aggregations shall use recorded amounts
+    at item level, distinct IDs for order/customer counts
+    and explicit denominators. Check totals and
+    relationships against the input.
+    \\
+
+    \reqid{NFR-02}
+    &
+    Reproducibility
+    &
+    A fresh kernel shall execute all non-empty cells
+    in order on the baseline CSV without unhandled errors.
+    Sampled charts shall use a fixed random seed.
+    \\
+
+    \reqid{NFR-03}
+    &
+    Performance
+    &
+    The workflow shall process the full 180,519-row
+    dataset on the intended local environment.
+    No fixed runtime SLA is specified; resource and
+    timing measurements may be recorded during evaluation.
+    \\
+
+    \reqid{NFR-04}
+    &
+    Usability
+    &
+    Outputs shall include informative headings,
+    readable tables, labelled axes, appropriate legends
+    and consistent formatting. The notebook shall
+    explain each analysis and its findings.
+    \\
+
+    \reqid{NFR-05}
+    &
+    Maintainability
+    &
+    Imports shall be consolidated, preprocessing
+    and analysis separated, reusable engineered features
+    retained and code comments kept meaningful.
+    Round for display where practical.
+    \\
+
+    \reqid{NFR-06}
+    &
+    Privacy
+    &
+    Analysis shall exclude unnecessary sensitive fields;
+    previews and saved outputs intended for public sharing
+    shall not expose potentially identifying names,
+    addresses or credentials.
+    \\
+
+    \reqid{NFR-07}
+    &
+    Reliability
+    &
+    Critical integrity failures shall be visible rather
+    than silently ignored. Small financial-ratio
+    discrepancies shall be measured and documented
+    without unjustified row removal.
+    \\
+
+    \reqid{NFR-08}
+    &
+    Portability
+    &
+    The workflow shall depend on local CSV access and
+    commonly available Python analytics libraries.
+    Document the file path and required packages;
+    no proprietary service is required.
+    \\
+
+    \reqid{NFR-09}
+    &
+    Interpretability
+    &
+    The notebook shall distinguish recorded from
+    realised financial values, descriptive association
+    from causality, and all-order from
+    non-cancelled-order scopes.
+    \\
+
+\end{srstable}
+
+% ---------------------------------------------------------------------
+\subsection{Assumptions and dependencies}
+% ---------------------------------------------------------------------
+
+The source CSV is readable and has the expected schema.
+Order-level shipping and status fields are consistent
+within an Order Id, and customer segment labels are
+consistent within a Customer Id.
+
+These assumptions must be verified before selecting
+representative rows. Sufficient local memory and a
+Plotly-capable notebook renderer are required.
+
+\clearpage
+
+% =====================================================================
+% SECTION 6: VERIFICATION AND RELEASE
+% =====================================================================
+
+\eyebrow{06 / VERIFICATION}
+
+\section{Verification and release}
+\label{sec:6}
+
+% ---------------------------------------------------------------------
+\subsection{Acceptance test matrix}
+% ---------------------------------------------------------------------
+
+\note{
+    The following are baseline checks and expected
+    results, not a claim that the final revised
+    notebook has been formally accepted.
+}
+
+\begin{srstable}{L{0.11\textwidth}L{0.20\textwidth}Y}
+
+    \rowcolor{navy}
+    \textcolor{white}{\textbf{Test}}
+    &
+    \textcolor{white}{\textbf{Requirements}}
+    &
+    \textcolor{white}{\textbf{Expected result}}
+    \\
+
+    \reqid{AT-01}
+    &
+    FR-01--FR-07
+    &
+    Load 180,519 $\times$ 53;
+    cleaned 180,519 $\times$ 45;
+    65,752 orders, 20,652 customers;
+    zero missing values and exact duplicates.
+    \\
+
+    \reqid{AT-02}
+    &
+    FR-07, FR-13
+    &
+    Gross sales minus discount matches net sales;
+    recorded profit fields agree
+    (absolute tolerance 0.02);
+    profit ratio match 99.9202\% at 0.0051 tolerance;
+    document 144 exceptions.
+    \\
+
+    \reqid{AT-03}
+    &
+    FR-08--FR-13
+    &
+    Groupings reconcile to the baseline totals:
+    gross sales $\approx$ 36.78M,
+    net sales $\approx$ 33.05M,
+    recorded profit $\approx$ 3.97M.
+    \\
+
+    \reqid{AT-04}
+    &
+    FR-14
+    &
+    Exclude 2,855 cancelled orders/shipments
+    in dedicated analysis;
+    62,897 eligible orders;
+    First Class 100\% late,
+    Standard Class 39.85\% late.
+    \\
+
+    \reqid{AT-05}
+    &
+    FR-15--FR-16
+    &
+    At least 10 charts, interactive Plotly,
+    at least five documented insights and
+    summary/recommendations.
+    \\
+
+    \reqid{AT-06}
+    &
+    NFR-01--NFR-09
+    &
+    Restart and run all; check outputs,
+    clear private previews, review labels and
+    ensure findings match tables.
+    \\
+
+\end{srstable}
+
+% ---------------------------------------------------------------------
+\subsection{Limitations}
+% ---------------------------------------------------------------------
+
+The historical dataset is not live and does not establish
+causal relationships or the underlying reasons for
+shipping delays.
+
+The late-2017 change in recorded order quantities may
+reflect data coverage or product mix; it should not
+be treated as proof of declining demand.
+
+Financial results include non-final order statuses
+unless explicitly filtered.
+
+% ---------------------------------------------------------------------
+\subsection{Deliverables and references}
+% ---------------------------------------------------------------------
+
+The submission shall include the completed Jupyter
+notebook, this SRS (PDF and editable \LaTeX{} source),
+and a reference to the dataset.
+
+For the GitHub release, include a README with the
+project purpose, dataset link, dependencies and
+execution instructions.
+
+Publish only privacy-safe notebook outputs;
+do not redistribute the unredacted CSV.
+
+Verify Task 4 documentation against the final notebook
+before release.
+
+\note{
+    [1] DataCo SMART Supply Chain Dataset,
+    Mendeley Data, version 5.
+    \url{https://data.mendeley.com/datasets/8gx2fvg2k6/5}.
+}
+
+\note{
+    [2] Project source:
+    \nolinkurl{E_Commerce_Supply_Chain_Business_Analytics.ipynb}.
+}
+
+\note{
+    [3] Input file:
+    \nolinkurl{DataCoSupplyChainDataset.csv}.
+}
+% =====================================================================
+% END OF DOCUMENT
+% =====================================================================
+
+\end{document}
