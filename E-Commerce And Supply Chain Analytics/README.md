@@ -165,9 +165,4 @@ The [Software Requirements Specification (SRS)](docs/software_requirements_speci
 ## Author
 
 **Midhun Saji**  
-B.Tech in Artificial Intelligence and Machine Learning  
-Data Analytics Portfolio Project
 
-## Dataset Attribution
-
-Constante, F., Silva, F., & Pereira, A. (2019). *DataCo SMART SUPPLY CHAIN FOR BIG DATA ANALYSIS*. Mendeley Data, Version 5. [https://doi.org/10.17632/8gx2fvg2k6.5](https://doi.org/10.17632/8gx2fvg2k6.5). Dataset licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
